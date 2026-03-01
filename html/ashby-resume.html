@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruce Chi | Product-Minded Full-Stack Engineer</title>
+  <meta
+    name="description"
+    content="Ashby-inspired resume SPA for Bruce Chi, highlighting product-minded full-stack engineering, AI platform ownership, and full recommendations."
+  >
+  <style>
+    :root {
+      --bg: #fcfcfe;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fc;
+      --ink: #16161a;
+      --body: #5f6370;
+      --muted: #878c98;
+      --line: #e7e9ee;
+      --accent: #4f46e5;
+      --accent-strong: #4338ca;
+      --accent-soft: #eef0ff;
+      --success: #0f9f6e;
+      --shadow: 0 1px 1px rgba(22, 22, 26, 0.04), 0 10px 30px rgba(22, 22, 26, 0.06);
+      --radius: 20px;
+      --radius-sm: 12px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--body);
+      background:
+        radial-gradient(circle at top left, rgba(79, 70, 229, 0.10), transparent 28%),
+        radial-gradient(circle at top right, rgba(15, 159, 110, 0.06), transparent 22%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-shell {
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(var(--container), calc(100vw - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.4;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    strong {
+      color: var(--ink);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: clamp(44px, 6vw, 74px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      margin-bottom: 18px;
+    }
+
+    h3 {
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    h4 {
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(252, 252, 254, 0.88);
+      border-bottom: 1px solid rgba(231, 233, 238, 0.9);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(79, 70, 229, 0.12);
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .brand-copy span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--body);
+      transition: color 160ms ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--ink);
+    }
+
+    .button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      cursor: pointer;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:focus-visible,
+    .nav a:focus-visible,
+    .card-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 18px rgba(79, 70, 229, 0.18);
+    }
+
+    .button-accent {
+      color: #fff;
+      background: linear-gradient(180deg, #5a52ec 0%, var(--accent-strong) 100%);
+    }
+
+    .button-soft {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(79, 70, 229, 0.12);
+      box-shadow: none;
+    }
+
+    main {
+      padding: 44px 0 80px;
+    }
+
+    section {
+      padding: 38px 0;
+    }
+
+    .hero {
+      padding-top: 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .hero-copy {
+      padding-top: 12px;
+    }
+
+    .hero-copy .lead {
+      font-size: clamp(18px, 2.2vw, 24px);
+      max-width: 780px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .hero-subcopy {
+      max-width: 700px;
+      margin-top: 18px;
+      font-size: 18px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .pill-row,
+    .link-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-row {
+      margin-top: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-panel,
+    .card,
+    .timeline-item,
+    .recommendation,
+    .metric-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      padding: 26px;
+      position: sticky;
+      top: 100px;
+    }
+
+    .panel-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .contact-list,
+    .mini-list,
+    .timeline-meta,
+    .metric-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .contact-item {
+      font-size: 15px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .section-header {
+      display: grid;
+      gap: 14px;
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .section-header p {
+      font-size: 18px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card p {
+      color: var(--body);
+    }
+
+    .metric-card {
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .metric-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .metric {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.06em;
+      line-height: 1;
+    }
+
+    .metric-note {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .case-study-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .story-block {
+      display: grid;
+      gap: 20px;
+    }
+
+    .story-card {
+      padding: 28px;
+    }
+
+    .story-card + .story-card {
+      margin-top: 18px;
+    }
+
+    .story-list,
+    .detail-list {
+      display: grid;
+      gap: 14px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .story-list li,
+    .detail-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .story-list li::before,
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .experience-list,
+    .recommendation-grid,
+    .stack-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item,
+    .recommendation {
+      padding: 24px;
+    }
+
+    .timeline-head,
+    .recommendation-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-head strong,
+    .recommendation-head strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .timeline-head span,
+    .recommendation-head span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .timeline-meta {
+      min-width: 146px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .timeline-copy,
+    .quote {
+      font-size: 16px;
+    }
+
+    .timeline-copy ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+
+    .timeline-copy li + li {
+      margin-top: 10px;
+    }
+
+    .quote {
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .quote p + p {
+      margin-top: 18px;
+    }
+
+    .recommendation-person {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(79, 70, 229, 0.14);
+      flex: 0 0 auto;
+    }
+
+    .stack-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stack-card {
+      padding: 22px;
+    }
+
+    .stack-card p {
+      margin-bottom: 16px;
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-tags span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer {
+      padding: 30px 0 48px;
+      color: var(--muted);
+    }
+
+    .footer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 26px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .card-link {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .print-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .screen-only {
+      display: inline;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .case-study-grid,
+      .card-grid,
+      .metric-grid,
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        width: min(var(--container), calc(100vw - 28px));
+      }
+
+      .topbar-inner,
+      .timeline-head,
+      .recommendation-head,
+      .footer-card {
+        display: grid;
+      }
+
+      .nav {
+        justify-content: start;
+      }
+
+      .timeline-meta {
+        text-align: left;
+      }
+
+      h1 {
+        line-height: 1.02;
+      }
+
+      .hero {
+        padding-top: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button,
+      .nav a {
+        transition: none;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+      }
+
+      .topbar,
+      [data-print-hide],
+      .screen-only {
+        display: none !important;
+      }
+
+      main {
+        padding: 0;
+      }
+
+      section {
+        padding: 14px 0;
+      }
+
+      .container {
+        width: 100%;
+      }
+
+      .hero {
+        padding-top: 0;
+      }
+
+      .hero-grid,
+      .case-study-grid,
+      .metric-grid,
+      .stack-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-panel,
+      .card,
+      .metric-card,
+      .timeline-item,
+      .recommendation,
+      .story-card,
+      .footer-card {
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .footer {
+        padding-bottom: 0;
+      }
+
+      a {
+        color: inherit;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar" data-print-hide>
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">BC</div>
+          <div class="brand-copy">
+            <strong>Bruce Chi</strong>
+            <span>Product-minded full-stack engineer</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="Section navigation">
+          <a href="#why-ashby">Why Ashby</a>
+          <a href="#impact">Impact</a>
+          <a href="#case-study">Case Study</a>
+          <a href="#experience">Experience</a>
+          <a href="#recommendations">Recommendations</a>
+          <button id="export-pdf" class="button button-accent" type="button">Export PDF</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Ashby Product Engineer Resume</span>
+            <h1>Bruce Chi builds product software with full-stack ownership.</h1>
+            <p class="lead">
+              I work best on ambiguous, customer-facing problems where engineering quality matters to the outcome.
+              My strongest work sits at the intersection of product thinking, system design, and execution across
+              frontend, backend, and AI workflows.
+            </p>
+            <p class="hero-subcopy">
+              Over the last decade, I have built high-quality web products in startup and scale-up environments,
+              led frontend architecture for a complex KYC platform, and drove the 0-to-1 technical foundation of an
+              AI platform used by teachers inside real LMS workflows. I care about typed systems, durable abstractions,
+              fast feedback loops, and shipping software that users can trust.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-accent" href="#case-study">Read the flagship case study</a>
+              <a class="button button-soft" href="#experience">View experience</a>
+            </div>
+            <div class="pill-row" aria-label="Core strengths">
+              <span class="pill">React</span>
+              <span class="pill">TypeScript</span>
+              <span class="pill">Node.js</span>
+              <span class="pill">GraphQL</span>
+              <span class="pill">Applied AI</span>
+              <span class="pill">SSE streaming</span>
+              <span class="pill">Product ownership</span>
+            </div>
+          </div>
+
+          <aside class="hero-panel" aria-label="Quick profile">
+            <div class="panel-stack">
+              <div>
+                <span class="label">Current Focus</span>
+                <p><strong>Head of Frontend</strong> at Know Your Customer</p>
+                <p>Applied AI and platform-minded product engineering</p>
+              </div>
+              <div class="contact-list">
+                <div>
+                  <span class="label">Location</span>
+                  <div class="contact-item">Carlow, Ireland</div>
+                </div>
+                <div>
+                  <span class="label">Contact</span>
+                  <div class="contact-item">ocxers@gmail.com</div>
+                </div>
+                <div>
+                  <span class="label">Profiles</span>
+                  <div class="link-row">
+                    <a class="card-link" href="https://www.linkedin.com/in/chi-shengxing">LinkedIn</a>
+                    <a class="card-link" href="mailto:ocxers@gmail.com">Email</a>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-list">
+                <div>
+                  <span class="label">Ashby Match</span>
+                  <p>High ownership, typed systems, cross-functional execution, customer-centered product work.</p>
+                </div>
+                <div>
+                  <span class="label">Best Evidence</span>
+                  <p>Colleague AI 0-to-1 build, multi-provider AI orchestration, resilient streaming UX, KYC platform scale.</p>
+                </div>
+                <div>
+                  <span class="label">Print Export</span>
+                  <p>This page is print-aware and tuned for clean color PDF output.</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="why-ashby" data-section="why-ashby">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Why Me For Ashby</span>
+            <h2>My strongest work looks like Ashby's definition of a product engineer.</h2>
+            <p>
+              The role you described asks for engineers who own problems end to end, think beyond tickets, and make
+              the right long-term investments while moving quickly. That is the environment where I create the most value.
+            </p>
+          </div>
+          <div class="card-grid">
+            <article class="card">
+              <h3>End-to-end ownership</h3>
+              <p>
+                I do not stop at implementation. I translate problem briefs into technical direction, shape the
+                delivery plan, and stay close to the user-facing result.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Comfort with ambiguity</h3>
+              <p>
+                My best projects involved unclear requirements, new product space, and technical risk. I am comfortable
+                finding structure, pressure-testing trade-offs, and shipping the first strong version.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Full-stack range</h3>
+              <p>
+                I have shipped across React, TypeScript, Node.js, GraphQL, browser extensions, real-time transport,
+                background processing, and AI provider integration.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Leverage through systems</h3>
+              <p>
+                I like building reusable foundations: shared type contracts, orchestration layers, reliable data flow,
+                better build tooling, and patterns that make future features easier to ship.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="impact" data-section="selected-impact">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Selected Impact</span>
+            <h2>Quantified outcomes from product-heavy engineering work.</h2>
+            <p>
+              These numbers matter because they represent trust, iteration speed, and product reliability rather than
+              isolated technical wins.
+            </p>
+          </div>
+          <div class="metric-grid">
+            <article class="metric-card">
+              <div class="metric">97%</div>
+              <div>
+                <strong>Faster dev startup at KYC</strong>
+                <p class="metric-note">Migrated Create React App to Vite, cutting local startup from about 15s to 0.4s.</p>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric">80%</div>
+              <div>
+                <strong>Fewer disconnect failures</strong>
+                <p class="metric-note">Stabilized streaming AI delivery in poor school network conditions by moving to SSE.</p>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric">&lt;200ms</div>
+              <div>
+                <strong>First-token latency</strong>
+                <p class="metric-note">Improved perceived responsiveness for AI generation workflows used by teachers in class.</p>
+              </div>
+            </article>
+            <article class="metric-card">
+              <div class="metric">50%</div>
+              <div>
+                <strong>Faster onboarding and alignment</strong>
+                <p class="metric-note">Shared monorepo contracts and engineering standards improved onboarding efficiency by about half.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="case-study" data-section="case-study">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Flagship Case Study</span>
+            <h2>Colleague AI: turning an ambiguous product problem into a dependable full-stack system.</h2>
+            <p>
+              I led the 0-to-1 technical foundation of Colleague AI, a K-12 platform for lesson planning, classroom
+              activities, and AI-assisted grading. The challenge was not just to add AI. It was to make AI reliable
+              inside existing teacher workflows, under real school network conditions, and across multiple providers.
+            </p>
+          </div>
+
+          <div class="case-study-grid">
+            <div class="story-block">
+              <article class="card story-card">
+                <span class="label">The product problem</span>
+                <p>
+                  Teachers wanted the speed of AI, but only if it worked inside LMS workflows they already used and only
+                  if it felt dependable in the classroom. That meant better transport reliability, better fallback
+                  behavior, better shared contracts across clients, and less operational fragility.
+                </p>
+              </article>
+              <article class="card story-card">
+                <span class="label">What I owned</span>
+                <ul class="story-list">
+                  <li>Defined the monorepo architecture with shared TypeScript contracts across frontend, backend, browser extension, and workers.</li>
+                  <li>Designed a provider-agnostic AI orchestration layer spanning OpenAI, Anthropic, Bedrock, and Gemini.</li>
+                  <li>Replaced a fragile WebSocket stream with SSE plus chunk ordering, retries, and reconnect-aware client handling.</li>
+                  <li>Built the extension integration pattern that injects UI into third-party LMS pages and captures grading context.</li>
+                </ul>
+              </article>
+              <article class="card story-card">
+                <span class="label">Why it matters for Ashby</span>
+                <p>
+                  This project is a good example of how I work: start with a real user problem, clarify the failure
+                  modes, choose abstractions that solve today's issue without boxing in future product surface area, and
+                  then ship across the full stack.
+                </p>
+              </article>
+            </div>
+
+            <aside class="story-block">
+              <article class="card story-card">
+                <h3>Architecture decisions</h3>
+                <ul class="detail-list">
+                  <li><strong>Monorepo with shared contracts:</strong> reduced drift between clients and services.</li>
+                  <li><strong>Provider abstraction:</strong> enabled routing by quality, cost, and availability.</li>
+                  <li><strong>SSE-first streaming:</strong> improved resilience for one-way AI output on unreliable networks.</li>
+                  <li><strong>BullMQ plus Redis:</strong> stabilized long-running asynchronous tasks.</li>
+                </ul>
+              </article>
+              <article class="card story-card">
+                <h3>Outcomes</h3>
+                <ul class="detail-list">
+                  <li>Disconnect-related failures dropped by about 80%.</li>
+                  <li>Streaming first-token latency improved to under 200ms.</li>
+                  <li>Provider outages no longer translated directly into user-facing downtime.</li>
+                  <li>Shared standards improved team onboarding and execution speed.</li>
+                </ul>
+              </article>
+              <article class="card story-card">
+                <h3>Core technologies</h3>
+                <div class="stack-tags">
+                  <span>TypeScript</span>
+                  <span>React</span>
+                  <span>Node.js</span>
+                  <span>GraphQL</span>
+                  <span>Redis</span>
+                  <span>BullMQ</span>
+                  <span>SSE</span>
+                  <span>Browser Extension</span>
+                </div>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" data-section="experience">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Experience</span>
+            <h2>A short timeline of the work most relevant to Ashby.</h2>
+            <p>
+              I have more than ten years in software, but the most relevant signal for this role is recent product work
+              where ownership, architecture, and user outcomes were tightly connected.
+            </p>
+          </div>
+
+          <div class="experience-list">
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <strong>Know Your Customer</strong>
+                  <span>Head of Frontend and Senior Frontend Engineer</span>
+                </div>
+                <div class="timeline-meta">
+                  <span>Jul 2022 - Present</span>
+                  <span>Ireland</span>
+                </div>
+              </div>
+              <div class="timeline-copy">
+                Leading frontend architecture for an enterprise KYC/AML platform used by global financial institutions.
+                I partner closely with product, design, and backend teams on complex workflows, data visualization, and
+                real-time collaboration.
+                <ul>
+                  <li>Migrated CRA to Vite, cutting startup time by about 97% and build time by about 80%.</li>
+                  <li>Built real-time synchronization using SignalR and BroadcastChannel for cross-tab consistency.</li>
+                  <li>Scaled a large React and TypeScript codebase with stricter standards, better performance patterns, and clearer architecture boundaries.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <strong>Colleague AI</strong>
+                  <span>Foundational Technical Owner / Hands-on Technical Lead</span>
+                </div>
+                <div class="timeline-meta">
+                  <span>2022 - 2026</span>
+                  <span>Remote</span>
+                </div>
+              </div>
+              <div class="timeline-copy">
+                Owned the technical foundation of a multi-module AI education platform spanning frontend, backend,
+                extension, background workers, and AI integration.
+                <ul>
+                  <li>Built the 0-to-1 monorepo architecture and shared contracts.</li>
+                  <li>Designed the multi-provider LLM routing layer and reliability strategy.</li>
+                  <li>Shipped resilient streaming UX and LMS-embedded extension experiences.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <strong>Trendalytics</strong>
+                  <span>Senior Frontend Engineer</span>
+                </div>
+                <div class="timeline-meta">
+                  <span>Jan 2018 - Jul 2020</span>
+                  <span>China</span>
+                </div>
+              </div>
+              <div class="timeline-copy">
+                Built data-heavy UI for retail forecasting and predictive trend analysis. This was strong preparation for
+                product-minded engineering work where clear interaction design and reliable decision support matter.
+              </div>
+            </article>
+
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <strong>Earlier career</strong>
+                  <span>Senior Frontend / Full-stack roles</span>
+                </div>
+                <div class="timeline-meta">
+                  <span>2007 - 2017</span>
+                  <span>China</span>
+                </div>
+              </div>
+              <div class="timeline-copy">
+                Built web platforms, dashboards, editors, and full-stack business systems across content, government, and
+                network-management domains. The through-line has been shipping practical software with strong ownership.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="recommendations" data-section="recommendations">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Recommendations</span>
+            <h2>Direct feedback from managers and collaborators.</h2>
+            <p>
+              I included the full recommendation text rather than excerpts because credibility matters more than polish here.
+            </p>
+          </div>
+
+          <div class="recommendation-grid">
+            <article class="recommendation">
+              <div class="recommendation-head">
+                <div class="recommendation-person">
+                  <div class="avatar" aria-hidden="true">CA</div>
+                  <div>
+                    <strong>Cece Lee Arnold</strong>
+                    <span>GTM @ chord | revenue leader | former CEO @ Trendalytics</span>
+                    <span>August 9, 2022 · Cece managed Chi directly</span>
+                  </div>
+                </div>
+              </div>
+              <div class="quote">
+                <p>
+                  ShengXing was a great employee and always tried his best to fulfill requirements and understand the
+                  business use case he was working on. He also has his own ideas and viewpoints, which is a great trait
+                  for someone who wants input and not just execution.
+                </p>
+                <p>Best of luck!</p>
+              </div>
+            </article>
+
+            <article class="recommendation">
+              <div class="recommendation-head">
+                <div class="recommendation-person">
+                  <div class="avatar" aria-hidden="true">RM</div>
+                  <div>
+                    <strong>Rui Min</strong>
+                    <span>Principal Machine Learning Engineer, Comcast</span>
+                    <span>June 24, 2020 · Rui managed Chi directly</span>
+                  </div>
+                </div>
+              </div>
+              <div class="quote">
+                <p>
+                  We worked together on bringing up a new startup company. Chi is very talented, knowledgeable and
+                  hard-working; always willing to put in the extra hours to meet deadlines when the situation demanded it.
+                  He was a pleasure to work with and got along well with everyone in the team. He also took on the
+                  challenge to build a system that can convert D&amp;D UI into responsive pages and the results were amazing.
+                </p>
+                <p>I highly recommend him.</p>
+              </div>
+            </article>
+
+            <article class="recommendation">
+              <div class="recommendation-head">
+                <div class="recommendation-person">
+                  <div class="avatar" aria-hidden="true">JH</div>
+                  <div>
+                    <strong>Jian (Kevin) He</strong>
+                    <span>Co-Founder at Colleague AI</span>
+                    <span>June 16, 2020 · Jian (Kevin) managed Chi directly</span>
+                  </div>
+                </div>
+              </div>
+              <div class="quote">
+                <p>
+                  ShengXing worked for me as a Senior Software Engineer since 2018. His responsibilities included
+                  frontend/backend development and DevOps (YES! A fullstack master). ShengXing proved himself to be an
+                  invaluable team member with his solid problem solving and technical skills. Rest of team was always
+                  impressed by his ability to not only complete the task ahead of schedule but also offer better
+                  alternative solutions and work seamless with business team to refine the requirements. ShengXing takes
+                  his work very seriously and keep learning latest technologies. He would be an asset to have on any
+                  team. Highly recommend!
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section data-section="working-style">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Core Stack And Working Style</span>
+            <h2>The combination I bring to product engineering.</h2>
+          </div>
+          <div class="stack-grid">
+            <article class="card stack-card">
+              <h3>Build</h3>
+              <p>I am strongest when a feature needs strong frontend craft, clear backend contracts, and practical product judgment.</p>
+              <div class="stack-tags">
+                <span>React 18</span>
+                <span>TypeScript</span>
+                <span>Node.js</span>
+                <span>GraphQL</span>
+                <span>Vite</span>
+                <span>Redux Toolkit</span>
+              </div>
+            </article>
+            <article class="card stack-card">
+              <h3>Integrate</h3>
+              <p>I am comfortable integrating AI and real-time behavior into production workflows without treating reliability as an afterthought.</p>
+              <div class="stack-tags">
+                <span>OpenAI</span>
+                <span>Anthropic</span>
+                <span>Gemini</span>
+                <span>Bedrock</span>
+                <span>SSE</span>
+                <span>Redis</span>
+              </div>
+            </article>
+            <article class="card stack-card">
+              <h3>Operate</h3>
+              <p>I invest in tooling, standards, and testing because they compound team speed instead of slowing it down.</p>
+              <div class="stack-tags">
+                <span>Testing strategy</span>
+                <span>Build systems</span>
+                <span>Code quality</span>
+                <span>Architecture docs</span>
+                <span>Developer experience</span>
+              </div>
+            </article>
+          </div>
+          <p class="print-note">
+            For a print-friendly version, use the Export PDF button or your browser's print-to-PDF flow.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-card">
+        <div>
+          <strong>Bruce Chi</strong>
+          <p>Product-minded full-stack engineer focused on customer problems, durable systems, and high-trust execution.</p>
+        </div>
+        <div>
+          <a class="card-link" href="mailto:ocxers@gmail.com">ocxers@gmail.com</a><br>
+          <a class="card-link" href="https://www.linkedin.com/in/chi-shengxing">linkedin.com/in/chi-shengxing</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const exportButton = document.getElementById('export-pdf');
+    if (exportButton) {
+      exportButton.addEventListener('click', () => {
+        window.print();
+      });
+    }
+  </script>
+</body>
+</html>
