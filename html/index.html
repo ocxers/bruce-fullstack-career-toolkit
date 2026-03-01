@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruce Chi — Full-Stack AI Platform Architecture</title>
+  <meta name="description" content="Technical portfolio showcase: Full-stack AI education platform architecture by Bruce Chi" />
+
+  <!-- Google Fonts: Inter Variable -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;575;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            primary: { DEFAULT: '#473BCE', light: '#5246D8', lightest: '#F3F2FF', darkest: '#0C092A' },
+            surface: '#FCFCFE',
+            ink: '#141415',
+            body: '#64646B',
+            muted: '#9D9DA5',
+            success: '#10B981',
+          },
+          boxShadow: {
+            'elevation1': '0 0 1px rgba(20,20,21,0.18), 0 2px 3px -2px rgba(20,20,21,0.3)',
+            'elevation2': '0 0 1px rgba(20,20,21,0.15), 0 4px 8px -4px rgba(20,20,21,0.2)',
+          },
+          borderRadius: {
+            'card': '12px',
+          },
+          maxWidth: {
+            'container': '1200px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #64646B;
+      letter-spacing: -0.008em;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #141415;
+      letter-spacing: -0.025em;
+    }
+    h1 { letter-spacing: -0.04em; line-height: 1.15; }
+    h2 { line-height: 1.15; }
+    h3 { line-height: 1.3; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+    /* CTA gradient button */
+    .btn-primary {
+      background: linear-gradient(to bottom, hsl(248deg 65% 60%), #473BCE);
+      color: white;
+      padding: 0.625rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 1px 2px rgba(71,59,206,0.3);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Section label */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #473BCE;
+    }
+
+    /* Card hover */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 0 1px rgba(20,20,21,0.18), 0 2px 3px -2px rgba(20,20,21,0.3);
+      transition: box-shadow 200ms ease, transform 200ms ease;
+    }
+    .card:hover {
+      box-shadow: 0 0 1px rgba(20,20,21,0.15), 0 4px 8px -4px rgba(20,20,21,0.2);
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 1px rgba(20,20,21,0.15), 0 6px 12px -4px rgba(20,20,21,0.15);
+    }
+
+    /* Tech tag */
+    .tech-tag {
+      background: #F3F2FF;
+      color: #473BCE;
+      padding: 0.25rem 0.625rem;
+      border-radius: 6px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    /* Neutral tag */
+    .neutral-tag {
+      background: #F4F4F5;
+      color: #64646B;
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Layer divider */
+    .layer-label {
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9D9DA5;
+    }
+
+    /* Metric card */
+    .metric-value {
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+  </style>
+</head>
+
+<body class="bg-surface min-h-screen">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-surface h-[60px] flex items-center">
+    <div class="max-w-container mx-auto w-full px-6 flex items-center justify-between">
+      <a href="#hero" class="text-ink font-semibold text-[0.9375rem] hover:text-primary transition-colors duration-150 cursor-pointer">Bruce Chi</a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#overview" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink transition-colors duration-150 cursor-pointer">Overview</a>
+        <a href="#architecture" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink transition-colors duration-150 cursor-pointer">Architecture</a>
+        <a href="#deep-dives" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink transition-colors duration-150 cursor-pointer">Deep Dives</a>
+        <a href="#tech-stack" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink transition-colors duration-150 cursor-pointer">Tech Stack</a>
+        <a href="#impact" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink transition-colors duration-150 cursor-pointer">Impact</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-btn" class="md:hidden p-2 rounded-md hover:bg-gray-100 transition-colors cursor-pointer" aria-label="Toggle menu">
+        <svg class="w-5 h-5 text-ink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden absolute top-[60px] left-0 right-0 bg-white shadow-elevation2 md:hidden">
+      <div class="max-w-container mx-auto px-6 py-3 flex flex-col gap-1">
+        <a href="#overview" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink px-3 py-2.5 rounded-md hover:bg-gray-50 transition-colors cursor-pointer">Overview</a>
+        <a href="#architecture" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink px-3 py-2.5 rounded-md hover:bg-gray-50 transition-colors cursor-pointer">Architecture</a>
+        <a href="#deep-dives" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink px-3 py-2.5 rounded-md hover:bg-gray-50 transition-colors cursor-pointer">Deep Dives</a>
+        <a href="#tech-stack" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink px-3 py-2.5 rounded-md hover:bg-gray-50 transition-colors cursor-pointer">Tech Stack</a>
+        <a href="#impact" class="nav-link text-[0.875rem] font-medium text-body hover:text-ink px-3 py-2.5 rounded-md hover:bg-gray-50 transition-colors cursor-pointer">Impact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="pt-[140px] pb-24 px-6">
+    <div class="max-w-container mx-auto text-center">
+      <p class="section-label mb-5">Technical Portfolio</p>
+      <h1 class="text-[2.75rem] sm:text-[3.25rem] md:text-[3.75rem] font-semibold text-ink max-w-3xl mx-auto">
+        Full-Stack AI Platform Architecture
+      </h1>
+      <p class="text-body text-lg mt-5 max-w-2xl mx-auto leading-relaxed">
+        A technical showcase by <span class="text-ink font-medium">Bruce Chi</span> — designing and building an AI-powered education platform from the ground up.
+      </p>
+
+      <!-- Tech tags -->
+      <div class="flex flex-wrap justify-center gap-2.5 mt-8 max-w-2xl mx-auto">
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">GraphQL</span>
+        <span class="tech-tag">AI Orchestration</span>
+        <span class="tech-tag">SSE Streaming</span>
+        <span class="tech-tag">Browser Extensions</span>
+        <span class="tech-tag">Monorepo</span>
+      </div>
+
+      <div class="mt-10">
+        <a href="#overview" class="btn-primary inline-block cursor-pointer">Explore Architecture</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OVERVIEW ========== -->
+  <section id="overview" class="py-20 px-6">
+    <div class="max-w-container mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Project Overview</p>
+        <h2 class="text-[2rem] md:text-[2.25rem] font-semibold">What I Built</h2>
+        <p class="text-body mt-4 max-w-3xl mx-auto text-lg leading-relaxed">
+          An AI-powered education platform built from the ground up — integrating lesson planning, content generation, real-time collaboration, and AI assessment into a unified monorepo ecosystem.
+        </p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+        <div class="card p-6 text-center">
+          <p class="metric-value text-ink">7</p>
+          <p class="text-muted text-sm mt-1.5">Monorepo Modules</p>
+        </div>
+        <div class="card p-6 text-center">
+          <p class="metric-value text-ink">4+</p>
+          <p class="text-muted text-sm mt-1.5">AI Providers</p>
+        </div>
+        <div class="card p-6 text-center">
+          <p class="metric-value text-ink">10+</p>
+          <p class="text-muted text-sm mt-1.5">LMS Integrations</p>
+        </div>
+        <div class="card p-6 text-center">
+          <p class="metric-value text-ink">50%</p>
+          <p class="text-muted text-sm mt-1.5">DX Improvement</p>
+        </div>
+      </div>
+
+      <!-- Capabilities -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 mt-8">
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">Lesson Plan Management</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">Create, edit, and share rich-text lesson plans with collaborative editing</p>
+        </div>
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">AI Content Generation</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">Generate slides, diagrams, images, and podcasts via multiple AI providers</p>
+        </div>
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">Classroom Management</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">Manage enrollments, assignments, discussions, and student groups</p>
+        </div>
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.076-4.076a1.526 1.526 0 011.037-.443 48.282 48.282 0 005.68-.494c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">AI Chat & Tutoring</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">Real-time subject-specific AI assistance for teachers and students</p>
+        </div>
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">Assessment & Grading</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">AI-powered rubric-based grading with detailed feedback</p>
+        </div>
+        <div class="card card-interactive p-6 cursor-default">
+          <div class="w-9 h-9 rounded-lg bg-primary-lightest flex items-center justify-center mb-3">
+            <svg class="w-[18px] h-[18px] text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.856-2.07a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364l1.757 1.757"/></svg>
+          </div>
+          <h3 class="font-medium text-ink text-[0.9375rem]">LMS Integration</h3>
+          <p class="text-body text-sm mt-1.5 leading-relaxed">LTI 1.3 and 10+ 3rd-party LMS platforms via SSO and data sync</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ARCHITECTURE ========== -->
+  <section id="architecture" class="py-20 px-6">
+    <div class="max-w-container mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">System Architecture</p>
+        <h2 class="text-[2rem] md:text-[2.25rem] font-semibold">7-Module Monorepo</h2>
+        <p class="text-body mt-4 max-w-2xl mx-auto">Each module's technology stack and my personal contributions</p>
+      </div>
+
+      <!-- User-Facing Layer -->
+      <div class="mb-10">
+        <p class="layer-label mb-4 text-center">User-Facing Layer</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+          <!-- Frontend -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Frontend Application</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">React 18 + TypeScript SPA with 210+ components, 60+ route pages, Apollo GraphQL, Redux Toolkit (35+ slices), and Socket.IO real-time updates.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">React 18</span>
+              <span class="tech-tag text-xs">TypeScript</span>
+              <span class="tech-tag text-xs">Vite</span>
+              <span class="tech-tag text-xs">Apollo</span>
+              <span class="tech-tag text-xs">Redux</span>
+              <span class="tech-tag text-xs">Socket.IO</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Built the complete frontend from scratch (Aug 2022). Designed dual state management (RTK + Zustand), integrated 7 SSO/auth providers, and built the rich-text editor with 23+ Plate plugins.</p>
+            </div>
+          </div>
+
+          <!-- Slide Editor -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Slide Editor</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Vue 3-based presentation editor with AI-powered slide generation, rich animations, canvas-based rendering, and multi-format export. Integrated as micro-frontend via Qiankun.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">Vue 3</span>
+              <span class="tech-tag text-xs">Canvas API</span>
+              <span class="tech-tag text-xs">AI Generation</span>
+              <span class="tech-tag text-xs">Qiankun</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Integrated AI slide generation pipeline connecting backend AI services with the editor. Built template management system and export workflows (PDF, PPTX, images).</p>
+            </div>
+          </div>
+
+          <!-- Browser Extension -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 01-.657.643 48.39 48.39 0 01-4.163-.3c.186 1.613.46 3.193.816 4.733l5.304-.734"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Browser Extension</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Chrome extension that injects AI capabilities into 3rd-party LMS pages. DOM injection via MutationObserver, content extraction, streaming AI responses, FSM lifecycle.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">Preact</span>
+              <span class="tech-tag text-xs">MutationObserver</span>
+              <span class="tech-tag text-xs">Shadow DOM</span>
+              <span class="tech-tag text-xs">SSE</span>
+              <span class="tech-tag text-xs">PDF.js</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Built the injection engine with FSM lifecycle management. Designed multi-anchor feature extraction achieving 98%+ mount success rate across 10+ platforms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection indicator -->
+      <div class="flex items-center justify-center gap-3 my-6">
+        <div class="h-px w-16 bg-gray-200"></div>
+        <span class="text-xs text-muted font-medium">GraphQL / SSE / Socket.IO</span>
+        <div class="h-px w-16 bg-gray-200"></div>
+      </div>
+
+      <!-- Core Backend -->
+      <div class="mb-10">
+        <p class="layer-label mb-4 text-center">Core Backend</p>
+        <div class="max-w-2xl mx-auto">
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008H15v-.008z"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Backend API Server</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Node.js + TypeScript backend exposing GraphQL (primary), REST, SSE streaming, and Socket.IO. Handles authentication, AI orchestration across 4+ providers, file processing, real-time messaging.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">Node.js 22+</span>
+              <span class="tech-tag text-xs">Express 5</span>
+              <span class="tech-tag text-xs">Apollo Server</span>
+              <span class="tech-tag text-xs">GraphQL</span>
+              <span class="tech-tag text-xs">SSE</span>
+              <span class="tech-tag text-xs">Redis</span>
+              <span class="tech-tag text-xs">Elasticsearch</span>
+              <span class="tech-tag text-xs">BullMQ</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Initialized the backend (Feb 2023). Designed the AI orchestration layer with provider-agnostic routing, built the SSE streaming pipeline with backpressure control, and architected real-time socket infrastructure with Redis adapter for horizontal scaling.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connection indicator -->
+      <div class="flex items-center justify-center gap-3 my-6">
+        <div class="h-px w-16 bg-gray-200"></div>
+        <span class="text-xs text-muted font-medium">BullMQ / Redis Pub-Sub</span>
+        <div class="h-px w-16 bg-gray-200"></div>
+      </div>
+
+      <!-- Workers & Services -->
+      <div>
+        <p class="layer-label mb-4 text-center">Workers & Services</p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+          <!-- AI Agent -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">AI Agent Worker</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Claude-powered autonomous agent service handling complex multi-step AI tasks with tool calling, conversation memory, and BullMQ job processing.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">Claude SDK</span>
+              <span class="tech-tag text-xs">Tool Calling</span>
+              <span class="tech-tag text-xs">BullMQ</span>
+              <span class="tech-tag text-xs">Streaming</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Architected the agent message queue system and tool registration framework. Integrated Claude Agent SDK with custom tool definitions for educational content analysis and grading.</p>
+            </div>
+          </div>
+
+          <!-- Batch Processing -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Batch Processing</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Background service handling AI content generation at scale — slide creation, podcast generation, image processing, and analytics aggregation via BullMQ.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">BullMQ</span>
+              <span class="tech-tag text-xs">Puppeteer</span>
+              <span class="tech-tag text-xs">node-cron</span>
+              <span class="tech-tag text-xs">Sharp</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Designed the job queue architecture with priority-based scheduling. Built workers for AI slide generation, PDF export via Puppeteer, and scheduled analytics aggregation.</p>
+            </div>
+          </div>
+
+          <!-- Data Sync -->
+          <div class="card p-6">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-primary-lightest flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+              </div>
+              <h3 class="font-medium text-ink">Education Data Sync</h3>
+            </div>
+            <p class="text-sm text-body leading-relaxed">Service for synchronizing student, class, and enrollment data from School Information Systems via industry-standard rostering APIs with OAuth 2.0.</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              <span class="tech-tag text-xs">Rostering APIs</span>
+              <span class="tech-tag text-xs">OAuth 2.0</span>
+              <span class="tech-tag text-xs">Batch Processing</span>
+            </div>
+            <div class="mt-4 pt-3 border-t border-gray-100">
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1.5">My Contributions</p>
+              <p class="text-sm text-body leading-relaxed">Implemented the data sync pipeline and conflict resolution logic for multi-source enrollment data, ensuring consistency across different SIS providers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DEEP DIVES ========== -->
+  <section id="deep-dives" class="py-20 px-6">
+    <div class="max-w-container mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Technical Deep Dives</p>
+        <h2 class="text-[2rem] md:text-[2.25rem] font-semibold">Key Engineering Challenges</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- SSE -->
+        <div class="card p-7">
+          <h3 class="font-semibold text-ink text-[1.0625rem] mb-5">SSE Streaming Pipeline</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Challenge</p>
+              <p class="text-sm text-body leading-relaxed">WebSocket-based AI responses suffered frequent disconnections in unstable school networks, causing replies to disappear mid-stream.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Solution</p>
+              <p class="text-sm text-body leading-relaxed">Migrated to SSE with backend flow control, heartbeat keepalive, and a client-side FSM chunk aggregator managing Connecting &rarr; Streaming &rarr; Done/Error states.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-success uppercase tracking-wider mb-1">Result</p>
+              <p class="text-sm text-ink font-medium">80% fewer disconnections, TTFB &lt; 200ms, 99%+ connection success rate.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extension -->
+        <div class="card p-7">
+          <h3 class="font-semibold text-ink text-[1.0625rem] mb-5">Browser Extension Injection</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Challenge</p>
+              <p class="text-sm text-body leading-relaxed">3rd-party LMS pages (SPAs) with frequent DOM changes caused extension UI to disappear or mount incorrectly.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Solution</p>
+              <p class="text-sm text-body leading-relaxed">Built MutationObserver-based injection with multi-anchor feature extraction and FSM lifecycle: Searching &rarr; Injecting &rarr; Mounted &rarr; Validating.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-success uppercase tracking-wider mb-1">Result</p>
+              <p class="text-sm text-ink font-medium">98%+ mount success rate across 10+ platforms, &lt; 300ms render latency.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Orchestration -->
+        <div class="card p-7">
+          <h3 class="font-semibold text-ink text-[1.0625rem] mb-5">AI Provider Orchestration</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Challenge</p>
+              <p class="text-sm text-body leading-relaxed">Single-provider dependency created SPOF risk, uncontrollable costs, and inability to leverage different model strengths.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-muted uppercase tracking-wider mb-1">Solution</p>
+              <p class="text-sm text-body leading-relaxed">Designed a provider-agnostic adapter layer with dynamic routing based on task type, user context, and real-time load. Built fallback chains with circuit breakers.</p>
+            </div>
+            <div>
+              <p class="text-xs font-medium text-success uppercase tracking-wider mb-1">Result</p>
+              <p class="text-sm text-ink font-medium">Zero downtime during provider outages, optimized cost via intelligent model selection.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TECH STACK ========== -->
+  <section id="tech-stack" class="py-20 px-6">
+    <div class="max-w-container mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">Technology Stack</p>
+        <h2 class="text-[2rem] md:text-[2.25rem] font-semibold">Built With</h2>
+      </div>
+
+      <div class="max-w-3xl mx-auto space-y-8">
+        <div>
+          <p class="text-xs font-medium text-primary uppercase tracking-wider mb-3">Backend</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="neutral-tag">Node.js 22+</span>
+            <span class="neutral-tag">Express 5</span>
+            <span class="neutral-tag">GraphQL</span>
+            <span class="neutral-tag">Apollo Server</span>
+            <span class="neutral-tag">Redis</span>
+            <span class="neutral-tag">Elasticsearch</span>
+            <span class="neutral-tag">BullMQ</span>
+            <span class="neutral-tag">Socket.IO</span>
+            <span class="neutral-tag">SSE</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-primary uppercase tracking-wider mb-3">Frontend</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="neutral-tag">React 18</span>
+            <span class="neutral-tag">TypeScript</span>
+            <span class="neutral-tag">Vite</span>
+            <span class="neutral-tag">Apollo Client</span>
+            <span class="neutral-tag">Redux Toolkit</span>
+            <span class="neutral-tag">MUI</span>
+            <span class="neutral-tag">Tailwind CSS</span>
+            <span class="neutral-tag">Plate.js</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-primary uppercase tracking-wider mb-3">AI & Model Integration</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="neutral-tag">OpenAI</span>
+            <span class="neutral-tag">Anthropic Claude</span>
+            <span class="neutral-tag">AWS Bedrock</span>
+            <span class="neutral-tag">Google GenAI</span>
+            <span class="neutral-tag">Tool Calling</span>
+            <span class="neutral-tag">Streaming</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-primary uppercase tracking-wider mb-3">Browser Extension</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="neutral-tag">Preact</span>
+            <span class="neutral-tag">webextension-polyfill</span>
+            <span class="neutral-tag">MutationObserver</span>
+            <span class="neutral-tag">Shadow DOM</span>
+            <span class="neutral-tag">Runtime Messaging</span>
+            <span class="neutral-tag">PDF.js</span>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-medium text-primary uppercase tracking-wider mb-3">Engineering & DevOps</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="neutral-tag">Yarn 4 Monorepo</span>
+            <span class="neutral-tag">ESLint</span>
+            <span class="neutral-tag">Prettier</span>
+            <span class="neutral-tag">Husky</span>
+            <span class="neutral-tag">GraphQL Codegen</span>
+            <span class="neutral-tag">Docker</span>
+            <span class="neutral-tag">Jenkins CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IMPACT ========== -->
+  <section id="impact" class="py-20 px-6">
+    <div class="max-w-container mx-auto">
+      <div class="text-center mb-14">
+        <p class="section-label mb-3">My Role & Impact</p>
+        <h2 class="text-[2rem] md:text-[2.25rem] font-semibold">Foundational Technical Owner</h2>
+        <p class="text-body mt-4 max-w-2xl mx-auto">Hands-on Technical Lead responsible for core architecture, critical path implementation, and small-team mentoring.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <!-- Decisions -->
+        <div class="lg:col-span-3 space-y-3">
+          <h3 class="font-medium text-ink mb-4">Key Architecture Decisions</h3>
+
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-7 h-7 rounded-md bg-primary-lightest flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink text-sm">Multi-module monorepo with shared TypeScript types</p>
+              <p class="text-body text-sm mt-1">Unified 7 modules under Yarn Workspaces for cross-module type safety and consistent tooling.</p>
+            </div>
+          </div>
+
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-7 h-7 rounded-md bg-primary-lightest flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink text-sm">Provider-agnostic AI orchestration layer</p>
+              <p class="text-body text-sm mt-1">Abstracted 4+ AI providers behind a unified adapter interface with dynamic routing and fallback.</p>
+            </div>
+          </div>
+
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-7 h-7 rounded-md bg-primary-lightest flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink text-sm">SSE over WebSocket for AI streaming</p>
+              <p class="text-body text-sm mt-1">Chose SSE for unidirectional AI output — lighter, native reconnection, better HTTP proxy compatibility.</p>
+            </div>
+          </div>
+
+          <div class="card p-5 flex gap-4 items-start">
+            <div class="w-7 h-7 rounded-md bg-primary-lightest flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-3.5 h-3.5 text-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+            </div>
+            <div>
+              <p class="font-medium text-ink text-sm">FSM-based extension injection in hostile environments</p>
+              <p class="text-body text-sm mt-1">Built robust DOM injection with multi-anchor detection for 3rd-party pages that change unpredictably.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-medium text-ink mb-4">Quantified Impact</h3>
+
+          <div class="card p-6 text-center">
+            <p class="metric-value text-primary">&lt; 200ms</p>
+            <p class="text-body text-sm mt-2">First-token latency (TTFB)</p>
+          </div>
+
+          <div class="card p-6 text-center">
+            <p class="metric-value text-success">98%+</p>
+            <p class="text-body text-sm mt-2">Extension injection success rate</p>
+          </div>
+
+          <div class="card p-6 text-center">
+            <p class="metric-value text-primary-light">80%</p>
+            <p class="text-body text-sm mt-2">Reduction in streaming disconnections</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="mt-12">
+        <div class="card p-8 border-l-[3px] border-l-primary">
+          <p class="text-body italic text-lg leading-relaxed">
+            "I don't just add features inside an existing system. I turn complicated problems into systems, systems into products, and products into something that can keep evolving."
+          </p>
+          <p class="mt-4 text-sm text-muted">— Bruce Chi, on platform engineering</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="py-16 px-6 text-center">
+    <div class="max-w-2xl mx-auto">
+      <p class="text-ink font-semibold text-[0.9375rem]">Bruce Chi</p>
+      <p class="text-muted text-sm mt-2">Full-Stack Engineer &middot; Technical Lead &middot; AI Platform Builder</p>
+      <div class="flex items-center justify-center gap-6 mt-5">
+        <a href="mailto:ocxers@gmail.com" class="text-body hover:text-primary transition-colors duration-150 cursor-pointer text-sm">Email</a>
+        <span class="text-gray-300">&middot;</span>
+        <a href="https://github.com/ocxers" target="_blank" rel="noopener" class="text-body hover:text-primary transition-colors duration-150 cursor-pointer text-sm">GitHub</a>
+        <span class="text-gray-300">&middot;</span>
+        <a href="https://linkedin.com/in/ocxers" target="_blank" rel="noopener" class="text-body hover:text-primary transition-colors duration-150 cursor-pointer text-sm">LinkedIn</a>
+      </div>
+      <p class="text-muted text-xs mt-8">Designed as a technical portfolio showcase &middot; 2026</p>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // === Nav Active Tracking ===
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 100;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        if (scrollY >= top && scrollY < top + height) {
+          navLinks.forEach(link => {
+            const isActive = link.getAttribute('href') === `#${id}`;
+            link.classList.toggle('text-ink', isActive);
+            link.classList.toggle('font-semibold', isActive);
+            link.classList.toggle('text-body', !isActive);
+            link.classList.toggle('font-medium', !isActive);
+          });
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // === Mobile Menu ===
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>

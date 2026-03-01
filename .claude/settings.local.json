@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:www.ashbyhq.com)",
+      "Bash(cd /Users/chi/.claude && python3 skills/ui-ux-pro-max/scripts/search.py \"glassmorphism light modern\" --domain style -n 3)",
+      "Bash(cd /Users/chi/.claude && python3 skills/ui-ux-pro-max/scripts/search.py \"layout responsive\" --stack html-tailwind)",
+      "Bash(cd /Users/chi/.claude && python3 skills/ui-ux-pro-max/scripts/search.py \"professional modern tech corporate\" --domain typography -n 3)",
+      "Bash(open /Users/chi/360/MyWork/bruce-fullstack-career-toolkit/html/index.html)",
+      "mcp__playwright__browser_navigate",
+      "Bash(lsof -i :8765 2>/dev/null || echo \"no process on 8765\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8765/index.html)",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_click",
+      "WebFetch(domain:similarfont.io)",
+      "Bash(sleep 1 && curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8766/index.html)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8766/index.html)",
+      "Bash(lsof -i :8766 2>/dev/null | head -5)",
+      "mcp__playwright__browser_close",
+      "Bash(kill 14107 2>/dev/null; echo \"HTTP server stopped\")",
+      "Bash(locate technical-overview.html 2>/dev/null | head -10 || mdfind -name \"technical-overview.html\" 2>/dev/null | head -10)",
+      "Bash(find /Users/chi/360/elance/Kevin/colleague/colleague-core/colleague-be/src -type f \\\\\\( -name \"*ElasticSearch*\" -o -name \"*elasticsearch*\" \\\\\\) 2>/dev/null | head -5)",
+      "Bash(find /Users/chi/360/elance/Kevin/colleague/colleague-core/colleague-be -name \".env*\" -type f -exec head -50 {} + 2>/dev/null | head -100)",
+      "Bash(ls -la /Users/chi/360/elance/Kevin/colleague/colleague-core/colleague-fe/src/theming/ 2>/dev/null || find /Users/chi/360/elance/Kevin/colleague/colleague-core/colleague-fe/src -name \"*theme*\" -type f | head -10)",
+      "Bash(ls -la /Users/chi/360/elance/Kevin/colleague/colleague-core/colleague-fe/*.* 2>/dev/null | grep -E \"codegen|graphql\")"
+    ]
+  }
+}

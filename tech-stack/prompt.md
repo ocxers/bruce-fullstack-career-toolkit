@@ -1,0 +1,1 @@
+"请按照 tech-stack/rules.md 中的规范，review projects/colleagueai/ 的  codebase，然后在 tech-stack/colleague-ai/ 下生成技术栈文档。"

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduAI Platform - Technical Overview</title>
+<meta name="description" content="Interactive technical overview of the EduAI Platform - a comprehensive AI-powered educational platform">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#FCFCFE;--bg2:#F5F5F8;--bg3:#EEEFF2;--bg4:#E5E6EB;
+--text:#141415;--text2:#64646B;--text3:#9D9DA5;
+--accent:#473BCE;--accent2:#5246D8;--accent3:#6B5CE7;
+--green:#10B981;--green2:#059669;
+--orange:#D97706;--pink:#DB2777;--cyan:#0891B2;--red:#DC2626;
+--glass:rgba(20,20,21,0.03);--glass2:rgba(20,20,21,0.07);
+--glass3:rgba(20,20,21,0.12);
+--radius:12px;--radius2:12px;
+--shadow:0 0 1px rgba(20,20,21,0.18),0 2px 3px -2px rgba(20,20,21,0.3);
+--shadow2:0 0 1px rgba(20,20,21,0.15),0 4px 8px -4px rgba(20,20,21,0.2);
+--transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at 20% 0%,rgba(71,59,206,0.04) 0%,transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(16,185,129,0.03) 0%,transparent 50%);pointer-events:none;z-index:0}
+
+/* Navigation */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--bg);border-bottom:1px solid var(--glass2);transition:var(--transition);height:60px}
+nav.scrolled{box-shadow:var(--shadow)}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:60px;gap:24px}
+.nav-logo{font-weight:700;font-size:16px;color:var(--text);white-space:nowrap;letter-spacing:-0.5px}
+.nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-link{padding:6px 12px;font-size:13px;color:var(--text3);text-decoration:none;border-radius:6px;transition:var(--transition);white-space:nowrap;font-weight:500}
+.nav-link:hover{color:var(--text)}
+.nav-link.active{color:var(--accent);font-weight:600}
+
+/* Main Content */
+main{max-width:1200px;margin:0 auto;padding:84px 24px 60px;position:relative;z-index:1}
+
+/* Hero */
+.hero{text-align:center;padding:60px 0 80px;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:#F3F2FF;border:1px solid rgba(71,59,206,0.12);border-radius:999px;font-size:13px;color:var(--accent);margin-bottom:24px;font-weight:500}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.hero h1{font-size:clamp(36px,5vw,52px);font-weight:575;line-height:1.15;margin-bottom:16px;letter-spacing:-0.04em;color:var(--text)}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:var(--text2);max-width:700px;margin:0 auto 32px;line-height:1.6;letter-spacing:-0.008em}
+.hero-stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:32px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+.hero-stat .label{font-size:13px;color:var(--text3);margin-top:4px}
+
+/* Sections */
+.section{margin-bottom:60px;scroll-margin-top:80px}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.section-num{font-size:14px;font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace;background:#F3F2FF;padding:4px 10px;border-radius:6px}
+.section-title{font-size:26px;font-weight:575;letter-spacing:-0.025em;color:var(--text)}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--glass2);border-radius:var(--radius);padding:28px;margin-bottom:16px;transition:var(--transition);box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow2);transform:translateY(-1px)}
+.card-title{font-size:17px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.card-title .icon{font-size:20px}
+
+/* Grid layouts */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+
+/* Tables */
+.table-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--glass2);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--bg2);padding:12px 16px;text-align:left;font-weight:600;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:0.06em}
+td{padding:10px 16px;border-top:1px solid var(--glass2);color:var(--text2)}
+tr:hover td{background:var(--bg2)}
+
+/* Tags */
+.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:600;margin:2px;font-family:'JetBrains Mono',monospace}
+.tag-blue{background:#F3F2FF;color:var(--accent)}
+.tag-green{background:#ECFDF5;color:var(--green2)}
+.tag-orange{background:#FFFBEB;color:var(--orange)}
+.tag-pink{background:#FDF2F8;color:var(--pink)}
+.tag-cyan{background:#ECFEFF;color:var(--cyan)}
+
+/* Code blocks */
+.code-block{background:var(--bg2);border:1px solid var(--glass2);border-radius:var(--radius);padding:20px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;overflow-x:auto;color:var(--text2);margin:12px 0;white-space:pre}
+.code-block .dir{color:var(--accent)}
+.code-block .file{color:var(--text2)}
+.code-block .comment{color:var(--text3);font-style:italic}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--glass2)}
+.tab{padding:10px 18px;font-size:14px;font-weight:500;color:var(--text3);cursor:pointer;border-radius:6px 6px 0 0;transition:var(--transition);white-space:nowrap;border:1px solid transparent;border-bottom:none;position:relative}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);background:#F3F2FF;border-color:var(--glass2)}
+.tab.active::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* Architecture diagram */
+.arch-box{background:var(--bg2);border:1px solid var(--glass2);border-radius:var(--radius);padding:20px;margin:8px 0}
+.arch-layer{margin:8px 0;padding:12px 16px;border-radius:var(--radius);border:1px solid var(--glass2);background:#fff}
+.arch-layer-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+.arch-items{display:flex;flex-wrap:wrap;gap:8px}
+.arch-item{padding:6px 12px;background:var(--bg2);border:1px solid var(--glass2);border-radius:6px;font-size:13px;font-family:'JetBrains Mono',monospace;font-weight:500;transition:var(--transition)}
+.arch-item:hover{background:var(--bg3);transform:scale(1.03)}
+
+/* Contributor chart */
+.bar-chart{margin:16px 0}
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.bar-label{width:140px;font-size:13px;color:var(--text2);text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:28px;background:var(--bg3);border-radius:6px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;font-family:'JetBrains Mono',monospace;transition:width 1s cubic-bezier(0.4,0,0.2,1)}
+.bar-value{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text3)}
+
+/* Timeline */
+.timeline{position:relative;padding-left:28px;margin:16px 0}
+.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--green),var(--cyan))}
+.timeline-item{position:relative;margin:16px 0;padding:12px 16px;background:#fff;border-radius:var(--radius);border:1px solid var(--glass2)}
+.timeline-item::before{content:'';position:absolute;left:-24px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}
+.timeline-date{font-size:12px;color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600}
+.timeline-text{font-size:14px;color:var(--text2);margin-top:4px}
+
+/* Collapsible */
+.collapse-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:#fff;border:1px solid var(--glass2);border-radius:var(--radius);cursor:pointer;color:var(--text);font-size:15px;font-weight:600;transition:var(--transition)}
+.collapse-toggle:hover{background:var(--bg2)}
+.collapse-toggle .arrow{transition:transform 0.3s;font-size:14px}
+.collapse-toggle.open .arrow{transform:rotate(180deg)}
+.collapse-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.collapse-body.open{max-height:3000px}
+
+/* Metric pill */
+.metric{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#F3F2FF;border:1px solid rgba(71,59,206,0.1);border-radius:999px;font-size:13px;margin:4px}
+.metric .val{font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace}
+
+/* Floating dots decoration */
+.dots-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.3}
+
+/* Scroll indicator */
+.scroll-top{position:fixed;bottom:24px;right:24px;width:44px;height:44px;border-radius:50%;background:linear-gradient(to bottom,hsl(248deg 65% 60%),#473BCE);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:var(--transition);z-index:999;border:none;font-size:18px;box-shadow:0 4px 16px rgba(71,59,206,0.3),inset 0 1px 0 rgba(255,255,255,0.15)}
+.scroll-top.visible{opacity:1}
+.scroll-top:hover{transform:scale(1.1);background:linear-gradient(to bottom,hsl(248deg 65% 63%),#5246D8)}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hero h1{font-size:32px}
+  .hero-stats{gap:24px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  main{padding:80px 16px 40px}
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+<div class="nav-inner">
+<div class="nav-logo">EduAI Platform</div>
+<div class="nav-links" id="navLinks"></div>
+</div>
+</nav>
+
+<main id="app"></main>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0})">↑</button>
+
+<script>
+// ============================================================
+// DATA (Desensitized)
+// ============================================================
+const SECTIONS = [
+  {id:'overview', icon:'🎯', title:'Project Overview'},
+  {id:'architecture', icon:'🏗️', title:'Monorepo Architecture'},
+  {id:'frontend', icon:'⚛️', title:'Frontend (project-fe)'},
+  {id:'backend', icon:'🔧', title:'Backend (project-be)'},
+  {id:'agent', icon:'🤖', title:'AI Agent Worker'},
+  {id:'extension', icon:'🧩', title:'Browser Extension'},
+  {id:'connect', icon:'🔗', title:'Data Sync Service'},
+  {id:'processes', icon:'⚙️', title:'Batch Processing'},
+  {id:'slides', icon:'📊', title:'Slide Editor'},
+  {id:'crosscutting', icon:'🔀', title:'Cross-Cutting Concerns'},
+  {id:'contributor', icon:'👤', title:'Contributor Analysis'},
+  {id:'techstack', icon:'📚', title:'Technology Stack'},
+];
+
+// Build nav
+const navEl = document.getElementById('navLinks');
+SECTIONS.forEach(s => {
+  const a = document.createElement('a');
+  a.className = 'nav-link';
+  a.href = '#' + s.id;
+  a.textContent = s.title;
+  a.dataset.section = s.id;
+  navEl.appendChild(a);
+});
+
+// Scroll effects
+const nav = document.getElementById('nav');
+const scrollBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  scrollBtn.classList.toggle('visible', window.scrollY > 400);
+  // Active nav link
+  const links = document.querySelectorAll('.nav-link');
+  let current = '';
+  SECTIONS.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el && el.getBoundingClientRect().top < 150) current = s.id;
+  });
+  links.forEach(l => l.classList.toggle('active', l.dataset.section === current));
+});
+
+// Helpers
+const h = (tag, attrs = {}, ...children) => {
+  const el = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === 'className') el.className = v;
+    else if (k === 'innerHTML') el.innerHTML = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else el.setAttribute(k, v);
+  });
+  children.forEach(c => {
+    if (typeof c === 'string') el.appendChild(document.createTextNode(c));
+    else if (c) el.appendChild(c);
+  });
+  return el;
+};
+
+const makeTable = (headers, rows) => {
+  const wrap = h('div', {className:'table-wrap'});
+  const t = h('table');
+  const thead = h('tr');
+  headers.forEach(hd => thead.appendChild(h('th', {}, hd)));
+  t.appendChild(thead);
+  rows.forEach(row => {
+    const tr = h('tr');
+    row.forEach(cell => {
+      const td = h('td', {innerHTML: cell});
+      tr.appendChild(td);
+    });
+    t.appendChild(tr);
+  });
+  wrap.appendChild(t);
+  return wrap;
+};
+
+const makeSection = (s, content) => {
+  const sec = h('div', {className:'section', id:s.id});
+  const header = h('div', {className:'section-header'},
+    h('span', {className:'section-num'}, s.icon),
+    h('h2', {className:'section-title'}, s.title)
+  );
+  sec.appendChild(header);
+  if (typeof content === 'string') {
+    const d = h('div', {innerHTML: content});
+    sec.appendChild(d);
+  } else {
+    sec.appendChild(content);
+  }
+  return sec;
+};
+
+const makeTabs = (tabs) => {
+  const container = h('div');
+  const tabBar = h('div', {className:'tabs'});
+  const bodies = [];
+  tabs.forEach((t, i) => {
+    const btn = h('div', {className:'tab' + (i===0?' active':''), onClick: () => {
+      tabBar.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      bodies.forEach((b, j) => b.classList.toggle('active', j === i));
+    }}, t.label);
+    tabBar.appendChild(btn);
+    const body = h('div', {className:'tab-content' + (i===0?' active':''), innerHTML: t.content});
+    bodies.push(body);
+  });
+  container.appendChild(tabBar);
+  bodies.forEach(b => container.appendChild(b));
+  return container;
+};
+
+const makeCollapse = (title, content) => {
+  const wrap = h('div', {style:'margin:8px 0'});
+  const toggle = h('button', {className:'collapse-toggle', onClick: () => {
+    toggle.classList.toggle('open');
+    body.classList.toggle('open');
+  }},
+    h('span', {}, title),
+    h('span', {className:'arrow'}, '▼')
+  );
+  const body = h('div', {className:'collapse-body', innerHTML: content});
+  wrap.appendChild(toggle);
+  wrap.appendChild(body);
+  return wrap;
+};
+
+const tag = (text, cls='blue') => `<span class="tag tag-${cls}">${text}</span>`;
+
+// ============================================================
+// BUILD PAGE
+// ============================================================
+const app = document.getElementById('app');
+
+// HERO
+const hero = h('div', {className:'hero', innerHTML:`
+  <div class="hero-badge"><span class="dot"></span> AI-Powered Education Platform</div>
+  <h1>EduAI <span class="gradient">Technical Overview</span></h1>
+  <p>A comprehensive monorepo-based educational platform with 7 subprojects, multi-AI provider integration, real-time collaboration, and full-stack TypeScript architecture.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">7</div><div class="label">Subprojects</div></div>
+    <div class="hero-stat"><div class="num">4,815</div><div class="label">Commits</div></div>
+    <div class="hero-stat"><div class="num">210+</div><div class="label">Routes</div></div>
+    <div class="hero-stat"><div class="num">42</div><div class="label">DB Indices</div></div>
+    <div class="hero-stat"><div class="num">7</div><div class="label">AI Providers</div></div>
+  </div>
+`});
+app.appendChild(hero);
+
+// 1. OVERVIEW
+app.appendChild(makeSection(SECTIONS[0], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">EduAI is a comprehensive AI-powered educational platform designed to assist teachers with lesson plan management, AI-driven content generation, classroom management, student assessment, and real-time collaboration. The platform serves the K-12 education market, integrating with popular LMS and SIS systems.</p>
+    <div class="grid-4" style="margin-bottom:20px">
+      ${[
+        ['📝','Lesson Plan Management','Create, edit, organize, share lesson plans'],
+        ['🤖','AI Content Generation','Slides, images, diagrams, podcasts via multi-AI'],
+        ['🏫','Classroom Management','Classrooms, enrollment, assignments, discussions'],
+        ['💬','AI Chat & Tutoring','Real-time AI chat with subject-specific tutoring'],
+        ['📊','Assessment & Grading','AI-powered grading with rubric support'],
+        ['🔌','LMS Integration','LTI 1.3, Google Classroom, MS Teams, ClassLink'],
+        ['⚡','Real-Time Collaboration','WebSocket-based live chat & notifications'],
+        ['📈','Analytics & Insights','Org-level analytics, student growth tracking'],
+      ].map(([icon,title,desc]) => `
+        <div class="card" style="padding:16px">
+          <div style="font-size:24px;margin-bottom:8px">${icon}</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:4px">${title}</div>
+          <div style="font-size:12px;color:var(--text3)">${desc}</div>
+        </div>
+      `).join('')}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      ${tag('Node.js ≥ 22','blue')} ${tag('Yarn 4.9.4','blue')} ${tag('TypeScript','cyan')}
+      ${tag('GraphQL + REST','green')} ${tag('Elasticsearch','orange')} ${tag('Redis + BullMQ','pink')}
+      ${tag('AWS','blue')}
+    </div>
+  </div>
+`));
+
+// 2. ARCHITECTURE
+app.appendChild(makeSection(SECTIONS[1], `
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title"><span class="icon">📁</span> Monorepo Structure</div>
+      <div class="code-block"><span class="dir">project-core/</span>
+├── package.json              <span class="comment"># Root workspace</span>
+├── yarn.lock
+├── .yarnrc.yml               <span class="comment"># Yarn 4 Berry</span>
+│
+├── <span class="dir">project-fe/</span>             <span class="comment"># React Frontend (:3001)</span>
+├── <span class="dir">project-be/</span>             <span class="comment"># GraphQL Backend (:4007)</span>
+├── <span class="dir">project-slides/</span>         <span class="comment"># Vue 3 Slide Editor (:5173)</span>
+├── <span class="dir">project-agent/</span>          <span class="comment"># Claude AI Agent Worker</span>
+├── <span class="dir">project-extension/</span>      <span class="comment"># Chrome Extension</span>
+├── <span class="dir">project-connect/</span>        <span class="comment"># Data Sync Service</span>
+├── <span class="dir">project-processes/</span>      <span class="comment"># Batch Processing</span>
+│
+├── <span class="dir">docs/</span>                   <span class="comment"># Design documents</span>
+├── <span class="dir">tickets/</span>                <span class="comment"># Ticket-based docs</span>
+└── <span class="dir">assets/</span>                 <span class="comment"># Shared assets</span></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🖥️</span> Service Ports</div>
+        ${makeTable(['Service','Port','Protocol'],[
+          ['project-fe','3001','HTTP'],
+          ['project-be','4007','HTTP / WebSocket'],
+          ['project-slides','5173','HTTP'],
+        ]).outerHTML}
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">📜</span> Monorepo Scripts</div>
+        ${makeTable(['Command','Description'],[
+          ['<code>yarn dev</code>','Start BE + FE + Slides concurrently'],
+          ['<code>yarn dev:all</code>','Start all 6 services'],
+          ['<code>yarn dev:be</code>','Start backend only'],
+          ['<code>yarn dev:fe</code>','Start frontend only'],
+          ['<code>yarn build:all</code>','Production build for all'],
+          ['<code>yarn install:all</code>','Install all dependencies'],
+        ]).outerHTML}
+      </div>
+    </div>
+  </div>
+`));
+
+// 3. FRONTEND
+app.appendChild(makeSection(SECTIONS[2], (() => {
+  const el = makeTabs([
+    {label:'Tech Stack', content:`
+      ${makeTable(['Category','Technology','Version'],[
+        ['Framework','React','18.3.1'],
+        ['Language','TypeScript','5.7.2'],
+        ['Build Tool','Vite','7.3.1'],
+        ['Routing','React Router DOM','6.28.0'],
+        ['State (Global)','Redux Toolkit (RTK)','1.9.5'],
+        ['State (Local)','Zustand','5.0.8'],
+        ['GraphQL','Apollo Client','3.14.0'],
+        ['UI Framework','Material-UI (MUI)','6.4.12'],
+        ['CSS','Tailwind CSS + SCSS + Emotion','3.3.3'],
+        ['Testing','Vitest + Playwright','4.0.17 / 1.57.0'],
+        ['Real-Time','Socket.IO + graphql-ws','4.7.2 / 6.0.6'],
+        ['Micro-Frontend','Qiankun','2.10.16'],
+      ]).outerHTML}
+    `},
+    {label:'Architecture', content:`
+      <div class="arch-box">
+        <div class="arch-layer" style="border-color:rgba(71,59,206,0.2)">
+          <div class="arch-layer-title" style="color:var(--accent)">Entry Flow</div>
+          <div style="font-size:14px;color:var(--text2);font-family:'JetBrains Mono',monospace">
+            index.tsx → App.tsx → Provider → Router → Root → Pages
+          </div>
+        </div>
+        <div class="arch-layer" style="border-color:rgba(16,185,129,0.2)">
+          <div class="arch-layer-title" style="color:var(--green2)">Provider Stack</div>
+          <div class="arch-items">
+            ${['ThemeWrapper','Redux Provider','Apollo Provider','SnackbarProvider','SocketContext','GenerationBanner','MsalProvider','GoogleAuth','LiveAPI'].map(i => `<div class="arch-item">${i}</div>`).join('')}
+          </div>
+        </div>
+        <div class="arch-layer" style="border-color:rgba(8,145,178,0.2)">
+          <div class="arch-layer-title" style="color:var(--cyan)">Key Patterns</div>
+          <div class="grid-2" style="gap:12px;margin-top:8px">
+            <div class="card" style="padding:14px;margin:0"><strong>Dual State Mgmt</strong><br><span style="font-size:13px;color:var(--text3)">RTK (35+ slices, global) + Zustand (ephemeral UI)</span></div>
+            <div class="card" style="padding:14px;margin:0"><strong>API Integration</strong><br><span style="font-size:13px;color:var(--text3)">Apollo GraphQL + REST (Axios) + Socket.IO + RTK Query</span></div>
+            <div class="card" style="padding:14px;margin:0"><strong>Rich-Text Editing</strong><br><span style="font-size:13px;color:var(--text3)">Plate.js (23+ plugins) + Monaco + Excalidraw</span></div>
+            <div class="card" style="padding:14px;margin:0"><strong>Multi-Auth</strong><br><span style="font-size:13px;color:var(--text3)">MSAL, Google OAuth, ClassLink, Clever, LTI 1.3</span></div>
+          </div>
+        </div>
+      </div>
+    `},
+    {label:'Multimedia', content:`
+      <div class="grid-3">
+        ${[
+          ['🎬','Remotion v4','Programmatic video generation'],
+          ['📹','Video.js v8','Video playback'],
+          ['📄','PDF.js v5','PDF rendering'],
+          ['📊','Mermaid v11','Diagram rendering'],
+          ['📈','ECharts v6','Data visualization'],
+          ['🎨','Excalidraw v0.18','Whiteboard & drawing'],
+          ['💫','Framer Motion v11','Animation library'],
+          ['✨','Shiki v3','Syntax highlighting'],
+        ].map(([icon,name,desc]) => `
+          <div class="card" style="padding:16px;margin:0">
+            <div style="font-size:20px;margin-bottom:6px">${icon}</div>
+            <div style="font-size:14px;font-weight:700">${name}</div>
+            <div style="font-size:12px;color:var(--text3)">${desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    `},
+    {label:'Stats', content:`
+      <div class="grid-3">
+        ${[
+          ['210+','UI Components'],['60+','Route Pages'],['35+','Redux Slices'],
+          ['30+','RTK Query Services'],['23+','Plate Plugins'],['195','Production Deps'],
+        ].map(([num,label]) => `
+          <div class="card" style="padding:16px;margin:0;text-align:center">
+            <div style="font-size:28px;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace">${num}</div>
+            <div style="font-size:12px;color:var(--text3)">${label}</div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  ]);
+  return el;
+})()));
+
+// 4. BACKEND
+app.appendChild(makeSection(SECTIONS[3], (() => {
+  const el = makeTabs([
+    {label:'Tech Stack', content: makeTable(['Category','Technology','Version'],[
+      ['Runtime','Node.js','≥ 22.0.0'],
+      ['Language','TypeScript','5.7.2'],
+      ['GraphQL','Apollo Server','4.12.2'],
+      ['HTTP','Express','5.1.0'],
+      ['Database','Elasticsearch','8.4.0 (client)'],
+      ['Cache','Redis','4.6.15'],
+      ['Job Queue','BullMQ','5.56.9'],
+      ['Real-Time','Socket.IO + graphql-ws','4.8.1 / 6.0.6'],
+      ['Auth','JWT + MSAL','jsonwebtoken 9.0.2'],
+      ['Cloud','AWS SDK v3','3.x'],
+      ['Payment','Stripe','14.17.0'],
+    ]).outerHTML},
+    {label:'Architecture', content:`
+      <div class="arch-box">
+        <div class="arch-layer" style="border-color:rgba(71,59,206,0.2)">
+          <div class="arch-layer-title" style="color:var(--accent)">Middleware Chain</div>
+          <div class="arch-items">
+            ${['CORS','JSON Parser','Config Inject','JWT Auth','Subscription Check','User Context'].map(i => `<div class="arch-item">${i}</div>`).join('')}
+          </div>
+        </div>
+        <div class="arch-layer" style="border-color:rgba(16,185,129,0.2)">
+          <div class="arch-layer-title" style="color:var(--green2)">API Layer</div>
+          <div class="grid-2" style="gap:12px">
+            <div class="card" style="padding:14px;margin:0"><strong>GraphQL API</strong><br><span style="font-size:13px;color:var(--text3)">Apollo Server + 44 schemas + 44 resolvers + Auth directives (@auth, @orgAuth, @superAuth)</span></div>
+            <div class="card" style="padding:14px;margin:0"><strong>REST Routes</strong><br><span style="font-size:13px;color:var(--text3)">22 route directories: agent, ai, email, upload, lti, lessonPlan, research...</span></div>
+          </div>
+        </div>
+        <div class="arch-layer" style="border-color:rgba(8,145,178,0.2)">
+          <div class="arch-layer-title" style="color:var(--cyan)">Service Layer</div>
+          <div class="arch-items">
+            ${['50+ Models','50+ Services','EventBus','ServiceLocator (DI)','CacheService','Slides Pipeline'].map(i => `<div class="arch-item">${i}</div>`).join('')}
+          </div>
+        </div>
+        <div class="arch-layer" style="border-color:rgba(217,119,6,0.2)">
+          <div class="arch-layer-title" style="color:var(--orange)">Data & Infrastructure</div>
+          <div class="arch-items">
+            ${['Elasticsearch (42 indices)','Redis (Cache+PubSub)','AWS S3 (Storage)','BullMQ Queue'].map(i => `<div class="arch-item">${i}</div>`).join('')}
+          </div>
+        </div>
+      </div>
+    `},
+    {label:'AI Integration', content:`
+      <p style="color:var(--text2);margin-bottom:12px">Multi-provider AI system with dynamic resolution and 10+ tool capabilities:</p>
+      ${makeTable(['Provider','SDK','Use Cases'],[
+        ['OpenAI','openai 4.77.0','GPT text generation'],
+        ['Anthropic Claude','@anthropic-ai/sdk 0.56.0','Text generation, analysis'],
+        ['Google Gemini','@google/genai 1.30.0','Text + image generation'],
+        ['AWS Bedrock','@aws-sdk 3.x','Claude via AWS'],
+        ['Replicate','replicate 1.4.0','Image generation models'],
+        ['Azure OpenAI','Azure endpoint','GPT via Azure'],
+        ['Together AI','Together API','Alternative text models'],
+      ]).outerHTML}
+      <div style="margin-top:16px">
+        <div style="font-weight:700;margin-bottom:8px">🔧 AI Tool System</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${['generateImage','generateImagePro','imageEdit','webSearch','scholarSearch','imageSearch','coreDocs','memoryPersonalization','fetchPages','fetchSubtitle'].map(t => tag(t,'cyan')).join('')}
+        </div>
+      </div>
+    `},
+    {label:'Workers', content: makeTable(['Worker','Purpose'],[
+      ['EducationIndexWorker','Educational data indexing'],
+      ['EmailWorker','Async email dispatch'],
+      ['EmotionDetectionWorker','Student emotion analysis via AI'],
+      ['MessageCodingWorker','Message encoding/analysis'],
+      ['PraiseDetectionWorker','Student praise detection via AI'],
+      ['SessionWorker','Session management'],
+      ['UsageUpdateWorker','Usage tracking & credit updates'],
+    ]).outerHTML},
+    {label:'Metrics', content:`
+      <div class="grid-3">
+        ${[
+          ['~399','TypeScript Files'],['~49,600','Lines of Code'],['44','GraphQL TypeDefs'],
+          ['44','GraphQL Resolvers'],['42','ES Indices'],['50','Data Models'],
+          ['22','REST Route Dirs'],['50+','Service Files'],['8','Workers'],
+          ['14','AI Prompt Files'],['27+','Controllers'],['29','Chat Functions'],
+        ].map(([num,label]) => `
+          <div class="card" style="padding:14px;margin:0;text-align:center">
+            <div style="font-size:24px;font-weight:800;color:var(--green2);font-family:'JetBrains Mono',monospace">${num}</div>
+            <div style="font-size:12px;color:var(--text3)">${label}</div>
+          </div>
+        `).join('')}
+      </div>
+    `}
+  ]);
+  return el;
+})()));
+
+// 5. AGENT
+app.appendChild(makeSection(SECTIONS[4], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">A dedicated worker service processing AI Agent tasks using the Anthropic Claude Agent SDK. Runs as a BullMQ worker consuming jobs from Redis queue, enabling asynchronous AI agent execution with up to <strong>50 concurrent tasks</strong>.</p>
+    <div class="grid-2">
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Tech Stack</div>
+        ${makeTable(['Technology','Purpose'],[
+          ['Claude Agent SDK 0.1.42','Agent execution'],
+          ['BullMQ 5.62.0','Redis job queue'],
+          ['Elasticsearch 9.2.0','Data storage'],
+          ['TypeScript 5.7.2','Language'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Processing Flow</div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-date">Step 1</div><div class="timeline-text">Frontend submits agent task → Backend queues via BullMQ</div></div>
+          <div class="timeline-item"><div class="timeline-date">Step 2</div><div class="timeline-text">Agent worker picks up job (up to 50 concurrent)</div></div>
+          <div class="timeline-item"><div class="timeline-date">Step 3</div><div class="timeline-text">Claude Agent SDK processes with tool-use capabilities</div></div>
+          <div class="timeline-item"><div class="timeline-date">Step 4</div><div class="timeline-text">Real-time progress → Redis → Socket.IO → Frontend</div></div>
+          <div class="timeline-item"><div class="timeline-date">Step 5</div><div class="timeline-text">Results stored in Elasticsearch, returned via GraphQL</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+`));
+
+// 6. EXTENSION
+app.appendChild(makeSection(SECTIONS[5], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">A Chrome browser extension providing AI chat, AI-powered grading, and content extraction directly within the browser. Designed for teachers to interact with the platform while browsing educational content.</p>
+    <div class="grid-2">
+      <div>
+        ${makeTable(['Technology','Version','Purpose'],[
+          ['React (Preact compat)','17.x','UI (lightweight)'],
+          ['Redux Toolkit','1.9.3','State management'],
+          ['Material-UI','5.11.9','UI components'],
+          ['esbuild','0.17.4','Fast bundling'],
+          ['Microsoft Speech SDK','—','Text-to-speech'],
+          ['Puppeteer','23.0.0','Browser automation'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:12px">Key Features</div>
+        <div class="grid-2" style="gap:8px">
+          ${['AI chat panel in any page','PDF extraction & AI grading','Text-to-speech (MS TTS)','Screenshot → AI analysis','Markdown + LaTeX render','Prompt suggestions'].map(f => `<div class="card" style="padding:10px 14px;margin:0;font-size:13px">${f}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+`));
+
+// 7. CONNECT
+app.appendChild(makeSection(SECTIONS[6], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">Background service synchronizing user/classroom data from external School Information Systems (SIS). Supports OneRoster v1.1 and Clever API.</p>
+    <div class="grid-2">
+      <div>
+        ${makeTable(['Technology','Purpose'],[
+          ['Express 5.1.0','API server'],
+          ['BullMQ 5.52.1','Job queue'],
+          ['Elasticsearch 9.0.1','Data storage'],
+          ['node-cron 3.0.3','Scheduled tasks'],
+          ['GraphQL 16.10.0','APIs'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Data Flow</div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-date">Source</div><div class="timeline-text">External SIS (OneRoster / Clever API)</div></div>
+          <div class="timeline-item"><div class="timeline-date">Fetch</div><div class="timeline-text">Users, classrooms, enrollments</div></div>
+          <div class="timeline-item"><div class="timeline-date">Map</div><div class="timeline-text">Transform to internal data model</div></div>
+          <div class="timeline-item"><div class="timeline-date">Store</div><div class="timeline-text">Persist in Elasticsearch</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+`));
+
+// 8. PROCESSES
+app.appendChild(makeSection(SECTIONS[7], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">Scheduled batch processing service running daily AI analysis tasks on classroom conversations and assessments. Generates summaries, insights, and metadata for analytics dashboards. Triggers at <strong>4 PM PST daily</strong>.</p>
+    <div class="grid-2">
+      <div>
+        ${makeTable(['Technology','Purpose'],[
+          ['Anthropic SDK 0.71.2','Claude API'],
+          ['OpenAI 6.14.0','OpenAI API'],
+          ['Elasticsearch 8.4.0','Data queries'],
+          ['node-cron 4.2.1','Job scheduling'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:8px">Processing Tasks</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          ${['Discussion Summarization','AI Tutor Metadata','Assessment Metadata','Class-Level Discussion','Teaching Aide Meta','Student AI Tutor','Student Assessments'].map(t => tag(t,'green')).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+`));
+
+// 9. SLIDES
+app.appendChild(makeSection(SECTIONS[8], `
+  <div class="card">
+    <p style="color:var(--text2);margin-bottom:16px">A Vue 3-based presentation editor, originally forked from the open-source PPTist project. Customized for educational use with AI-powered slide generation and platform integration via Qiankun micro-frontend.</p>
+    <div class="grid-2">
+      <div>
+        ${makeTable(['Technology','Purpose'],[
+          ['Vue 3 + Vite','UI framework'],
+          ['Pinia 2.1.7','State management'],
+          ['ProseMirror','Rich text editing'],
+          ['pptxgenjs 3.12.0','PowerPoint export'],
+          ['Apollo Client 3.8.0','GraphQL integration'],
+          ['Qiankun 2.10.16','Micro-frontend'],
+          ['ECharts 5.5.1','Data visualization'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div style="font-weight:700;margin-bottom:12px">Key Features</div>
+        <div class="grid-2" style="gap:8px">
+          ${['Rich slide editing','AI-powered generation','PPTX export','LaTeX/Math formulas','Keyboard shortcuts','Drag & drop reorder'].map(f => `<div class="card" style="padding:10px 14px;margin:0;font-size:13px">${f}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+`));
+
+// 10. CROSS-CUTTING
+app.appendChild(makeSection(SECTIONS[9], (() => {
+  return makeTabs([
+    {label:'Auth Flow', content:`
+      <div class="arch-box">
+        <div class="arch-layer" style="border-color:rgba(71,59,206,0.2)">
+          <div class="arch-layer-title" style="color:var(--accent)">Login Methods</div>
+          <div class="arch-items">
+            ${['Direct Login','Microsoft SSO (MSAL)','Google OAuth','ClassLink SSO','Clever SSO','LTI 1.3 Launch'].map(i => `<div class="arch-item">${i}</div>`).join('')}
+          </div>
+        </div>
+        <div style="text-align:center;padding:8px;color:var(--text3);font-size:20px">↓</div>
+        <div class="arch-layer" style="border-color:rgba(16,185,129,0.2)">
+          <div class="arch-layer-title" style="color:var(--green2)">Token Flow</div>
+          <div style="font-size:14px;color:var(--text2);font-family:'JetBrains Mono',monospace;line-height:2">
+            JWT issued → stored in client → Authorization: Bearer &lt;JWT&gt; → Backend validates → User context attached → GraphQL directives enforce access (@auth, @orgAuth, @superAuth)
+          </div>
+        </div>
+      </div>
+    `},
+    {label:'Data Flow', content:`
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-date">Frontend</div><div class="timeline-text">React app sends GraphQL / REST / WebSocket requests</div></div>
+        <div class="timeline-item"><div class="timeline-date">Backend</div><div class="timeline-text">Express + Apollo processes and routes requests</div></div>
+        <div class="timeline-item"><div class="timeline-date">Database</div><div class="timeline-text">Elasticsearch as primary data store (42 indices)</div></div>
+        <div class="timeline-item"><div class="timeline-date">Cache</div><div class="timeline-text">Redis for caching, PubSub, and job queues</div></div>
+        <div class="timeline-item"><div class="timeline-date">Workers</div><div class="timeline-text">BullMQ processes background AI tasks</div></div>
+        <div class="timeline-item"><div class="timeline-date">AI</div><div class="timeline-text">OpenAI, Anthropic, Google, AWS providers</div></div>
+        <div class="timeline-item"><div class="timeline-date">Storage</div><div class="timeline-text">AWS S3 for files and images</div></div>
+      </div>
+    `},
+    {label:'Design Patterns', content: makeTable(['Pattern','Implementation'],[
+      ['Service Locator','Centralized DI container (singleton)'],
+      ['Singleton','ServiceLocator, Redis clients, CacheService'],
+      ['Factory','AI provider resolution, model selection'],
+      ['Strategy','Dynamic AI provider switching'],
+      ['Observer','EventBus for system events'],
+      ['DataLoader','Batch query optimization (N+1 prevention)'],
+      ['Pub/Sub','Redis-based event communication'],
+      ['Worker Queue','BullMQ for async job processing'],
+    ]).outerHTML},
+  ]);
+})()));
+
+// 11. CONTRIBUTOR
+app.appendChild(makeSection(SECTIONS[10], `
+  <div class="card">
+    <div class="grid-2">
+      <div>
+        <div class="card-title"><span class="icon">👤</span> Profile</div>
+        ${makeTable(['Field','Value'],[
+          ['Total Commits','<strong>4,815</strong> (37.0% of all 13,008)'],
+          ['Status','<strong>#1 contributor</strong> by commit count'],
+          ['Role','Lead Full-Stack Developer'],
+          ['Feature Commits','1,935 (58.7%)'],
+          ['Fix Commits','1,152 (34.9%)'],
+        ]).outerHTML}
+      </div>
+      <div>
+        <div class="card-title"><span class="icon">📊</span> By Subproject</div>
+        <div class="bar-chart">
+          ${[
+            ['project-fe','55.5',55.5,'var(--accent)'],
+            ['project-be','33.1',33.1,'var(--green)'],
+            ['project-agent','4.2',4.2,'var(--cyan)'],
+            ['project-slides','3.9',3.9,'var(--orange)'],
+            ['tickets/docs','2.1',2.1,'var(--pink)'],
+            ['extension','1.3',1.3,'var(--text3)'],
+          ].map(([label,pct,width,color]) => `
+            <div class="bar-row">
+              <div class="bar-label">${label}</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${width}%;background:${color}">${pct}%</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">📈</span> Annual Commit Activity</div>
+    ${makeTable(['Year','Commits','Monthly Avg','Phase'],[
+      ['2022','35','7.0','Project inception'],
+      ['2023','521','43.4','Early development'],
+      ['2024','1,767','147.3','Full-speed development'],
+      ['2025','2,286','190.5','Peak development year'],
+      ['2026','206','103.0 (Jan-Feb)','Ongoing'],
+    ]).outerHTML}
+    <div style="margin-top:12px;font-size:13px;color:var(--text3)">
+      <strong style="color:var(--text2)">Peak months:</strong> May 2025 (288), Aug 2025 (253), Apr 2025 (243), Oct 2024 (236)
+      <br><strong style="color:var(--text2)">Weekend commits:</strong> 26.1% of total — remarkably even distribution across all days
+    </div>
+  </div>
+`));
+
+// 12. TECH STACK
+app.appendChild(makeSection(SECTIONS[11], `
+  <div class="arch-box">
+    ${[
+      {title:'FRONTEND', color:'var(--accent3)', items:['React 18','TypeScript 5.7','Vite 7','Redux (RTK)','Zustand','Apollo Client','MUI 6','Tailwind CSS','Plate.js','Remotion','Excalidraw','Mermaid','ECharts','Framer Motion']},
+      {title:'BACKEND', color:'var(--green2)', items:['Express 5','Apollo Server 4','GraphQL (44 schemas)','Socket.IO','graphql-ws','BullMQ','JWT Auth','Stripe']},
+      {title:'AI PROVIDERS', color:'var(--cyan)', items:['OpenAI (GPT)','Anthropic (Claude)','Google (Gemini)','AWS Bedrock','Replicate','Azure OpenAI','Together AI']},
+      {title:'DATA LAYER', color:'var(--orange)', items:['Elasticsearch (42 indices)','Redis (Cache/PubSub)','AWS S3 (Storage)']},
+      {title:'AUTH & INTEGRATION', color:'var(--pink)', items:['JWT','MSAL','Google OAuth','ClassLink SSO','Clever SSO','LTI 1.3','Stripe Payments','OneRoster']},
+      {title:'SLIDE EDITOR', color:'var(--accent3)', items:['Vue 3','Pinia','ProseMirror','pptxgenjs','Qiankun','ECharts']},
+      {title:'DEVOPS', color:'var(--text2)', items:['Docker','Jenkins CI/CD','Husky Hooks','ESLint','Prettier']},
+    ].map(layer => `
+      <div class="arch-layer" style="border-color:${layer.color}33">
+        <div class="arch-layer-title" style="color:${layer.color}">${layer.title}</div>
+        <div class="arch-items">
+          ${layer.items.map(i => `<div class="arch-item">${i}</div>`).join('')}
+        </div>
+      </div>
+    `).join('')}
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-title"><span class="icon">💡</span> Design Philosophy</div>
+    <div class="grid-2" style="gap:12px">
+      ${[
+        ['TypeScript Everywhere','Full-stack type safety across all 7 subprojects'],
+        ['GraphQL First','Primary API with REST as secondary'],
+        ['ES as Primary DB','Unique architecture: storage + search in one system'],
+        ['Multi-AI Provider','Vendor-agnostic with dynamic provider switching'],
+        ['Micro-Frontend','Qiankun for Vue (Slides) within React app'],
+        ['Event-Driven','Redis PubSub + BullMQ for async processing'],
+      ].map(([title,desc]) => `
+        <div class="card" style="padding:14px;margin:0">
+          <div style="font-weight:700;font-size:14px">${title}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">${desc}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+`));
+
+// Animate bars on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0%';
+        requestAnimationFrame(() => { bar.style.width = w; });
+      });
+      observer.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.2});
+document.querySelectorAll('.bar-chart').forEach(el => observer.observe(el));
+
+// Footer
+app.appendChild(h('div', {innerHTML:`
+  <div style="text-align:center;padding:40px 0 20px;color:var(--text3);font-size:13px;border-top:1px solid var(--glass2);margin-top:60px">
+    Generated through comprehensive static analysis of the codebase, git history, and configuration files.
+  </div>
+`}));
+</script>
+</body>
+</html>
